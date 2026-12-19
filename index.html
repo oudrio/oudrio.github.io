@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mvhXXUSEDxWDLRzG6fec3X6bdEuPkhcr7MytljTm1NA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com https://images.pexels.com; connect-src 'none'; base-uri 'none'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mvhXXUSEDxWDLRzG6fec3X6bdEuPkhcr7MytljTm1NA=' 'sha256-vbaU2afIbM3D1HBxOrRs58s2AxuOX2bXjNlzAHAMsFo='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com https://images.pexels.com; connect-src 'none'; base-uri 'none'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oud Rio Perfumes · Paulo Venâncio</title>
 <meta name="claude:search" content="Site editorial e minimalista, no estilo de escritórios de arquitetura, para uma loja e distribuidora de perfumes árabes no Rio de Janeiro, com catálogo filtrável por marca, carrinho e pedido pelo WhatsApp. Fotos de frascos que flutuam suavemente, coleções numeradas, processo de compra, jogo para descobrir a família olfativa, cartão de contato e formulário para agendar reunião pelo WhatsApp.">
@@ -32,6 +32,12 @@ a{color:inherit}img{display:block;max-width:100%}
 .float{animation:fl var(--t,7s) ease-in-out infinite}
 html{scroll-padding-top:80px;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<style>
+/* luz do cursor */
+.cglow{position:fixed;inset:0;pointer-events:none;z-index:60;background:radial-gradient(440px circle at var(--gx,-999px) var(--gy,-999px),rgba(217,163,184,.11),transparent 62%);mix-blend-mode:normal;transition:opacity .6s;opacity:0}
+html.cg-on .cglow{opacity:1}
+@media (hover:none),(prefers-reduced-motion:reduce){.cglow{display:none}}
 </style>
 </head>
 <body>
@@ -389,6 +395,9 @@ $('f').addEventListener('submit',e=>{
  window.open(url,'_blank','noopener');
 });
 }
+</script>
+<script>
+(()=>{if(matchMedia('(hover:none),(prefers-reduced-motion:reduce)').matches)return;const R=document.documentElement,g=document.createElement('div');g.className='cglow';g.setAttribute('aria-hidden','true');document.body.appendChild(g);let x=-999,y=-999,f=0;addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;R.classList.add('cg-on');if(!f)f=requestAnimationFrame(()=>{f=0;R.style.setProperty('--gx',x+'px');R.style.setProperty('--gy',y+'px')})},{passive:true});document.addEventListener('pointerleave',()=>R.classList.remove('cg-on'))})();
 </script>
 </body>
 </html>
